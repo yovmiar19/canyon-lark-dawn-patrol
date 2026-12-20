@@ -88,7 +88,7 @@ CL.stepFlight = function (st, dt) {
 
   // stall: nose drops, sink builds, controls go mushy until speed returns
   st.stalled = st.speed < CL.STall_SPEED && !st.grounded;
-  var sink = st.speed < 68 ? (68 - st.speed) * 0.07 : 0;  // slow flight settles
+  var sink = st.speed < 72 ? (72 - st.speed) * 0.15 : 0;  // slow flight settles onto the strip
   if (st.stalled) {
     st.pitch += (-0.42 - st.pitch) * dt * 1.6;
     sink = (CL.STall_SPEED - st.speed) * 0.32;
