@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canyon Lark — Dawn Patrol</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E✈%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+
+  <!-- flight HUD -->
+  <div id="hud" class="hidden">
+    <div id="mission" class="panel">
+      <div id="mission-title">DAWN PATROL</div>
+      <div id="mission-line">Fly the golden rings downriver</div>
+      <div id="score-line">SCORE <b id="score">0</b> &nbsp; RINGS <b id="rings">0/8</b> &nbsp; <b id="timer">0:00</b></div>
+    </div>
+
+    <div id="compass" class="panel"><canvas id="compass-canvas" width="360" height="34"></canvas></div>
+
+    <div id="minimap-wrap" class="panel">
+      <canvas id="minimap" width="118" height="196"></canvas>
+      <div id="minimap-label">RIVER CHART</div>
+    </div>
+
+    <div id="instruments" class="panel">
+      <div class="inst"><span class="inst-label">ALT</span><span class="inst-value" id="alt">0</span><span class="inst-unit">ft</span></div>
+      <div class="inst"><span class="inst-label">SPD</span><span class="inst-value" id="spd">0</span><span class="inst-unit">kt</span></div>
+      <div class="inst"><span class="inst-label">HDG</span><span class="inst-value" id="hdg">000°</span></div>
+      <div class="inst small"><span class="inst-label">V/S</span><span class="inst-value" id="vs">0</span><span class="inst-unit">fpm</span></div>
+    </div>
+
+    <div id="engine" class="panel">
+      <div class="bar-row"><span>THR</span><div class="bar"><div id="throttle-fill"></div></div><b id="throttle-pct">0%</b></div>
+      <div class="bar-row"><span>FUEL</span><div class="bar fuel"><div id="fuel-fill"></div></div><b id="fuel-pct">100%</b></div>
+      <div class="bar-row"><span>HULL</span><div class="bar hull"><div id="hull-fill"></div></div><b id="hull-pct">100%</b></div>
+      <div id="wind-line">WIND calm</div>
+    </div>
+
+    <div id="reticle"><div id="ring-arrow">➤</div></div>
+    <div id="banner" class="hidden"></div>
+    <div id="stall" class="hidden">⚠ STALL — nose down, add throttle</div>
+    <div id="keys-hint">W/S pitch · A/D bank · Shift/Ctrl throttle · C cockpit · R reset · P pause</div>
+  </div>
+
+  <!-- cockpit instrument panel (lit gauges) -->
+  <div id="cockpit" class="hidden">
+    <div id="cockpit-hood"></div>
+    <canvas id="gauges" width="760" height="190"></canvas>
+    <div id="cockpit-plate">CANYON LARK · No.7 · DAWN PATROL</div>
+  </div>
+
+  <!-- title / briefing -->
+  <div id="title">
+    <div id="title-card">
+      <div id="title-kicker">✈ GOLDEN-HOUR MAIL RUN</div>
+      <h1>CANYON LARK</h1>
+      <div id="title-sub">— Dawn Patrol —</div>
+      <p>Thread the <b class="gold">eight golden rings</b> down the turquoise river,
+         slip past the balloons and the mesa walls, then put the Lark down on the
+         lamplit plateau strip before the fuel runs dry.</p>
+      <div id="title-keys">
+        <span><b>W / S</b> pitch</span><span><b>A / D</b> bank &amp; turn</span>
+        <span><b>Shift / Ctrl</b> throttle</span><span><b>Mouse</b> steer</span>
+        <span><b>C</b> cockpit</span><span><b>R</b> reset</span>
+      </div>
+      <button id="start-btn">▶ &nbsp;START ENGINE</button>
+      <div id="title-foot">Slow flight stalls · hard ground breaks the hull · gentle + aligned + slow = a landing</div>
+    </div>
+  </div>
+
+  <!-- end screens -->
+  <div id="endscreen" class="hidden">
+    <div id="end-card">
+      <div id="end-kicker">DAWN PATROL</div>
+      <h2 id="end-title">Touchdown!</h2>
+      <p id="end-line"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn">↻ &nbsp;FLY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="paused" class="hidden">PAUSED — press P to fly on</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/world.js"></script>
+<script src="src/aircraft.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
